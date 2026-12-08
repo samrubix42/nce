@@ -768,7 +768,7 @@
             touchStartX: null,
             events: [
                 {
-                    title: 'Super Saarthi — Venture Grooming Program',
+                    title: 'Super Saarthi: Venture Grooming Program',
                     tag: 'Mentorship & Acceleration',
                     description: 'An intensive founder acceleration cohort connecting emerging Navodayan startup founders with experienced alumni mentors across strategy, investor readiness, and unit economics.',
                     startDate: '2024-10-18',
@@ -927,7 +927,90 @@
         </div>
     </section>
 
-        <!-- ========================================================================= -->
+    <!-- ========================================================================= -->
+    <!-- 7b. GALLERY (Continuous Auto-Scrolling Strip with Lightbox) -->
+    <!-- ========================================================================= -->
+    @php($galleryImages = $this->galleryImages)
+    @if (count($galleryImages) > 0)
+    <section
+        id="gallery"
+        class="py-16 sm:py-24 bg-[#f6f7f4] border-b border-[#dce5e8] overflow-hidden"
+        x-data="{
+            images: @js($galleryImages),
+            lightboxIndex: null,
+            open(index) {
+                this.lightboxIndex = index;
+            },
+            close() {
+                this.lightboxIndex = null;
+            },
+            next() {
+                this.lightboxIndex = (this.lightboxIndex + 1) % this.images.length;
+            },
+            prev() {
+                this.lightboxIndex = (this.lightboxIndex - 1 + this.images.length) % this.images.length;
+            }
+        }"
+        @keydown.escape.window="close()"
+        @keydown.arrow-right.window="lightboxIndex !== null && next()"
+        @keydown.arrow-left.window="lightboxIndex !== null && prev()">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header -->
+            <div class="max-w-3xl mx-auto text-center mb-12 sm:mb-14" data-reveal>
+                <span class="eyebrow">Moments from the Network</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#102f43] leading-tight">
+                    Gallery
+                </h2>
+                <p class="mt-3 text-base sm:text-lg text-[#526875] leading-relaxed">
+                    Glimpses from our chapter meets, conclaves, and community gatherings across India.
+                </p>
+            </div>
+        </div>
+
+        <!-- Auto-Scrolling Strip (list rendered twice for a seamless loop) -->
+        <div class="gallery-marquee relative" :class="lightboxIndex !== null && 'is-paused'" data-reveal>
+            <div class="gallery-track flex">
+                @foreach ([false, true] as $isDuplicate)
+                    <ul class="flex shrink-0" @if ($isDuplicate) aria-hidden="true" @endif>
+                        @foreach ($galleryImages as $index => $image)
+                            <li class="shrink-0 pr-4 sm:pr-6">
+                                <button
+                                    type="button"
+                                    @click="open({{ $index }})"
+                                    @if ($isDuplicate) tabindex="-1" @endif
+                                    class="group relative block h-56 w-80 sm:h-72 sm:w-[26rem] lg:h-80 lg:w-[30rem] overflow-hidden rounded-xl border border-[#dce5e8] bg-white shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#147cb5]/40"
+                                    aria-label="Open {{ $image['alt'] }}">
+                                    <img
+                                        src="{{ $image['src'] }}"
+                                        alt="{{ $isDuplicate ? '' : $image['alt'] }}"
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="h-full w-full object-cover select-none transition duration-700 ease-out group-hover:scale-105">
+                                    <span class="absolute inset-0 bg-[#082f49]/0 group-hover:bg-[#082f49]/25 transition duration-300 flex items-center justify-center">
+                                        <span class="w-11 h-11 rounded-full bg-white/95 text-[#102f43] flex items-center justify-center opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition duration-300">
+                                            <i data-lucide="expand" class="w-4 h-4"></i>
+                                        </span>
+                                    </span>
+                                </button>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="mt-10 sm:mt-12 text-center px-4">
+            <a href="{{ route('gallery') }}" class="btn-theme-primary">
+                <span>View Full Gallery</span>
+                <span class="text-base leading-none">&rarr;</span>
+            </a>
+        </div>
+
+        <x-public.gallery.lightbox />
+    </section>
+    @endif
+
+    <!-- ========================================================================= -->
     <!-- 10. SOLID CALL TO ACTION BANNER (from join.nceconnect.org) -->
     <!-- ========================================================================= -->
     <section class="bg-[#082f49] text-white py-16 sm:py-20">

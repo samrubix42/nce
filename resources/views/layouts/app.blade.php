@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         
-        <title>{{ $title ?? 'NCE — Navodaya Council of Entrepreneurs' }}</title>
+        <title>{{ $title ?? 'Navodaya Council of Entrepreneurs (NCE)' }}</title>
         <meta name="description" content="Shared roots. Growing together. Connect with the Navodayan entrepreneur community, explore NCE and register your business for review.">
         
         <!-- Favicon -->

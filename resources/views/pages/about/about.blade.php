@@ -153,7 +153,7 @@
                     </h2>
                 </div>
                 <p class="text-base text-[#526875] max-w-lg">
-                    Practical support for every stage of the entrepreneurial journey — from legal clarity to personal growth.
+                    Practical support for every stage of the entrepreneurial journey, from legal clarity to personal growth.
                 </p>
             </div>
 
@@ -338,7 +338,7 @@
                     </p>
 
                     <p class="text-base text-[#526875] leading-relaxed">
-                        These events have been a cornerstone of our community, providing invaluable opportunities for networking, learning, and collaboration. Our next offline meet is eagerly anticipated to be held in Delhi on 11th May 2024 — a day of insightful discussions, strategic partnerships, and the shared joy of Navodayan camaraderie.
+                        These events have been a cornerstone of our community, providing invaluable opportunities for networking, learning, and collaboration. Our next offline meet is eagerly anticipated to be held in Delhi on 11th May 2024, a day of insightful discussions, strategic partnerships, and the shared joy of Navodayan camaraderie.
                     </p>
 
                     <div class="pt-2 border-t border-[#dce5e8]">
@@ -385,7 +385,7 @@
                             <span class="text-[#147cb5]">in this community.</span>
                         </h2>
                         <p class="text-sm sm:text-base text-[#526875] leading-relaxed">
-                            Meet founders and professionals who share your roots — and want to see your business grow.
+                            Meet founders and professionals who share your roots and want to see your business grow.
                         </p>
                     </div>
 
